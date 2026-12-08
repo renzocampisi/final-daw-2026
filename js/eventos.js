@@ -3,6 +3,7 @@ var idTemporizadorBusqueda = null;
 var MAPA_ACENTOS = { 'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u', 'à': 'a', 'è': 'e', 'ì': 'i', 'ò': 'o', 'ù': 'u', 'ä': 'a', 'ë': 'e', 'ï': 'i', 'ö': 'o', 'ü': 'u', 'â': 'a', 'ê': 'e', 'î': 'i', 'ô': 'o', 'û': 'u', 'ñ': 'n', 'ç': 'c' };
 var LIMITE_BUSQUEDA_AMPLIADA = 25;
 var estadoBusquedaAmpliada = { consultaOriginal: '', consultaActual: '' };
+var EXPRESION_NO_LETRAS = /[^A-Za-zÀ-ÿ]/g;
 function manejarJugadorSecretoObtenido(jugadorSecreto) {
   rehabilitarBotonesInicio();
   inicializarEstadoPartida(estadoJuego.nombreJugadorHumano, jugadorSecreto);
@@ -30,7 +31,7 @@ function manejarEnvioBienvenida(evento) {
   var nombre;
   evento.preventDefault();
   nombre = document.getElementById('input-nombre-jugador').value.trim();
-  if (nombre.length < 3) {
+  if (nombre.replace(EXPRESION_NO_LETRAS, '').length < 3) {
     mostrarErrorBienvenida('Ingresá al menos 3 letras.');
     return;
   }
