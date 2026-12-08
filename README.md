@@ -67,7 +67,6 @@ js/
   tema.js            botón de modo oscuro/claro, se guarda en LocalStorage
   sonido.js          sonidos cortos (acierto, victoria, derrota) generados por código
   historial.js       guardar y mostrar el historial de partidas jugadas (LocalStorage)
-img/                 imágenes propias del sitio
 ```
 
 ## Tecnologías

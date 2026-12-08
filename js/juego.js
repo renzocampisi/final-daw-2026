@@ -11,12 +11,12 @@ var estadoJuego = {
   partidaTerminada: false
 };
 var INTENTOS_POR_PISTA = { facil: 1, medio: 2 };
+var PUNTOS_BASE_DIFICULTAD = { facil: 60, medio: 80, dificil: 100 };
 function calcularNivelPistas(dificultad, intentosRealizados) {
   var nivel;
   nivel = Math.floor(intentosRealizados / INTENTOS_POR_PISTA[dificultad]);
   return nivel > 3 ? 3 : nivel;
 }
-var PUNTOS_BASE_DIFICULTAD = { facil: 60, medio: 80, dificil: 100 };
 function calcularBonusTiempo(duracionSegundos) {
   if (duracionSegundos < 60) {
     return 20;
