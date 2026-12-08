@@ -41,8 +41,8 @@ En la pantalla de juego hay un botón "Historial" que muestra un popup con todas
 
 En la pantalla de bienvenida se elige la dificultad, que cambia qué pistas extra se ven durante la partida:
 
-- **Fácil**: se ve la foto del jugador secreto bien desenfocada, que se va aclarando con cada intento fallido, hasta quedar nítida si ganás o se te acaban los intentos.
-- **Medio**: no se ve la foto. En su lugar, se van revelando de a poco la altura, la edad y el overall del secreto (uno cada 2 intentos fallidos), aunque no los hayas adivinado.
+- **Fácil**: se van revelando la altura, la edad y el overall del secreto, uno por cada intento fallido, aunque no los hayas adivinado.
+- **Medio**: las mismas pistas, pero se revelan más despacio (una cada 2 intentos fallidos).
 - **Difícil**: sin pistas extra de ningún tipo — solo el feedback de colores y flechas de cada intento.
 
 ## Puntaje

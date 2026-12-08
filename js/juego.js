@@ -10,9 +10,10 @@ var estadoJuego = {
   horaFin: null,
   partidaTerminada: false
 };
-function calcularNivelPistasMedio(intentosRealizados) {
+var INTENTOS_POR_PISTA = { facil: 1, medio: 2 };
+function calcularNivelPistas(dificultad, intentosRealizados) {
   var nivel;
-  nivel = Math.floor(intentosRealizados / 2);
+  nivel = Math.floor(intentosRealizados / INTENTOS_POR_PISTA[dificultad]);
   return nivel > 3 ? 3 : nivel;
 }
 var PUNTOS_BASE_DIFICULTAD = { facil: 60, medio: 80, dificil: 100 };

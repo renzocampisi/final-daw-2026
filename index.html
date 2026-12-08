@@ -43,8 +43,8 @@
         <p id="error-nombre-jugador" class="mensaje-error oculto">Ingresá al menos 3 letras.</p>
         <label for="input-dificultad" class="etiqueta">Dificultad</label>
         <select id="input-dificultad" class="campo-texto">
-          <option value="facil" selected>Fácil — foto del jugador desenfocada</option>
-          <option value="medio">Medio — pistas de altura, edad y overall</option>
+          <option value="facil" selected>Fácil — pistas de altura, edad y overall en cada intento</option>
+          <option value="medio">Medio — pistas de altura, edad y overall cada 2 intentos</option>
           <option value="dificil">Difícil — sin pistas extra</option>
         </select>
         <button id="boton-empezar" class="boton-primario" type="submit">Jugar</button>
@@ -57,10 +57,7 @@
         <button id="boton-historial" class="boton-secundario" type="button">Historial</button>
         <button id="boton-reiniciar" class="boton-secundario" type="button">Reiniciar partida</button>
       </div>
-      <div id="foto-secreto-wrap" class="foto-secreto-wrap">
-        <img id="foto-jugador-secreto" class="foto-jugador-secreto blur-8" src="" alt="Foto del jugador secreto, desenfocada">
-      </div>
-      <div id="panel-pistas-medio" class="panel-pistas-medio oculto">
+      <div id="panel-pistas" class="panel-pistas oculto">
         <span id="pista-altura" class="chip-pista">Altura: ?</span>
         <span id="pista-edad" class="chip-pista">Edad: ?</span>
         <span id="pista-overall" class="chip-pista">Overall: ?</span>

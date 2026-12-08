@@ -10,9 +10,7 @@ function manejarJugadorSecretoObtenido(jugadorSecreto) {
   actualizarContador(estadoJuego.intentosMaximos);
   document.getElementById('temporizador').textContent = '00:00';
   detenerIntervaloTemporizador();
-  mostrarFotoSecreto(jugadorSecreto.photo);
-  actualizarBlurFotoSecreto(NUMERO_MAXIMO_INTENTOS);
-  actualizarPanelPistasMedio(0, jugadorSecreto);
+  actualizarPanelPistas(0, jugadorSecreto);
   configurarPistasSegunDificultad(estadoJuego.dificultad);
   mostrarPantallaJuego();
 }
@@ -125,8 +123,7 @@ function procesarIntento(jugadorSeleccionado) {
   if (resultado.estadoPartida === 'victoria') {
     detenerIntervaloTemporizador();
     reproducirSonidoVictoria();
-    actualizarBlurFotoSecreto(0);
-    actualizarPanelPistasMedio(3, estadoJuego.jugadorSecreto);
+    actualizarPanelPistas(3, estadoJuego.jugadorSecreto);
     duracion = calcularTiempoTranscurrido();
     puntaje = calcularPuntaje(estadoJuego.dificultad, estadoJuego.intentosRealizados.length, duracion, true);
     guardarPartidaEnHistorial(estadoJuego.nombreJugadorHumano, 'ganada', estadoJuego.intentosRealizados.length, duracion, puntaje);
@@ -134,13 +131,13 @@ function procesarIntento(jugadorSeleccionado) {
   } else if (resultado.estadoPartida === 'derrota') {
     detenerIntervaloTemporizador();
     reproducirSonidoDerrota();
-    actualizarBlurFotoSecreto(0);
-    actualizarPanelPistasMedio(3, estadoJuego.jugadorSecreto);
+    actualizarPanelPistas(3, estadoJuego.jugadorSecreto);
     guardarPartidaEnHistorial(estadoJuego.nombreJugadorHumano, 'perdida', estadoJuego.intentosRealizados.length, calcularTiempoTranscurrido(), 0);
     mostrarModalDerrota(estadoJuego.jugadorSecreto);
   } else {
-    actualizarBlurFotoSecreto(NUMERO_MAXIMO_INTENTOS - estadoJuego.intentosRealizados.length);
-    actualizarPanelPistasMedio(calcularNivelPistasMedio(estadoJuego.intentosRealizados.length), estadoJuego.jugadorSecreto);
+    if (estadoJuego.dificultad !== 'dificil') {
+      actualizarPanelPistas(calcularNivelPistas(estadoJuego.dificultad, estadoJuego.intentosRealizados.length), estadoJuego.jugadorSecreto);
+    }
     if (intentoTieneAcierto(resultado.intento.resultado)) {
       reproducirSonidoAcierto();
     }

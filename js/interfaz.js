@@ -78,25 +78,13 @@ function mostrarPantallaJuego() {
   document.getElementById('pantalla-bienvenida').className = 'pantalla-bienvenida oculto';
   document.getElementById('pantalla-juego').className = 'pantalla-juego';
 }
-function mostrarFotoSecreto(urlFoto) {
-  document.getElementById('foto-jugador-secreto').src = urlFoto;
-}
-function actualizarBlurFotoSecreto(nivelBlur) {
-  document.getElementById('foto-jugador-secreto').className = 'foto-jugador-secreto blur-' + nivelBlur;
-}
 function configurarPistasSegunDificultad(dificultad) {
-  var fotoWrap, panelPistas;
-  fotoWrap = document.getElementById('foto-secreto-wrap');
-  panelPistas = document.getElementById('panel-pistas-medio');
-  if (dificultad === 'facil') {
-    fotoWrap.className = 'foto-secreto-wrap';
-    panelPistas.className = 'panel-pistas-medio oculto';
-  } else if (dificultad === 'medio') {
-    fotoWrap.className = 'foto-secreto-wrap oculto';
-    panelPistas.className = 'panel-pistas-medio';
+  var panelPistas;
+  panelPistas = document.getElementById('panel-pistas');
+  if (dificultad === 'dificil') {
+    panelPistas.className = 'panel-pistas oculto';
   } else {
-    fotoWrap.className = 'foto-secreto-wrap oculto';
-    panelPistas.className = 'panel-pistas-medio oculto';
+    panelPistas.className = 'panel-pistas';
   }
 }
 function actualizarPistaChip(idChip, etiqueta, valor, revelada) {
@@ -110,7 +98,7 @@ function actualizarPistaChip(idChip, etiqueta, valor, revelada) {
     chip.className = 'chip-pista';
   }
 }
-function actualizarPanelPistasMedio(nivelPistas, jugadorSecreto) {
+function actualizarPanelPistas(nivelPistas, jugadorSecreto) {
   actualizarPistaChip('pista-altura', 'Altura', jugadorSecreto.heightCm + 'cm', nivelPistas >= 1);
   actualizarPistaChip('pista-edad', 'Edad', jugadorSecreto.age, nivelPistas >= 2);
   actualizarPistaChip('pista-overall', 'Overall', jugadorSecreto.overall, nivelPistas >= 3);
